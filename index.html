@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +11,7 @@
   <div id="app">
     <div class="container">
 
+      <!-- Page heading and cart navigation -->
       <header>
         <h1>Dubai After School Classes</h1>
 
@@ -24,6 +24,7 @@
         </button>
       </header>
 
+      <!-- Displaying the number of items currently in the cart -->
       <div class="cart-summary">
         Cart Items: {{ cart.length }}
       </div>
@@ -35,7 +36,7 @@
       <!-- LESSONS MAIN PAGE -->
       <div v-if="!showCart">
 
-        <!-- SEARCH, TEACHER AND SORTING -->
+        <!-- Searching using teacher filter and sorting options -->
         <div class="controls">
 
           <input
@@ -90,7 +91,7 @@
           Available Lessons
         </h2>
 
-        <!-- LESSON CARDS -->
+        <!-- Displaying the lessons returned by filtering and/or sorting -->
         <div class="lesson-grid">
 
           <div
@@ -110,6 +111,10 @@
             </div>
 
             <h3>{{ lesson.icon }} {{ lesson.subject }}</h3>
+
+            <p class="teacher-name">
+              Teacher: {{ lesson.teacherFirstname }} {{ lesson.teacherLastname }}
+            </p>
 
             <div class="rating">
               <span
@@ -150,7 +155,7 @@
 
       </div>
 
-      <!-- CART -->
+      <!-- CART SECTION LAYOUT -->
       <div v-if="showCart">
 
         <h2>Your Cart</h2>
@@ -159,6 +164,7 @@
           Your cart is empty.
         </div>
 
+        <!-- Displaying lessons added to the cart -->
         <div class="lesson-grid">
 
           <div
@@ -201,11 +207,12 @@
 
         </div>
 
+        <!-- Calculating and displaying the total cart price -->
         <div v-if="cart.length > 0" class="cart-total">
           Total: AED {{ cartTotal }}
         </div>
 
-        <!-- CHECKOUT -->
+        <!-- CHECKOUT SECTION -->
         <div class="checkout">
 
           <h2>Checkout</h2>
@@ -241,7 +248,7 @@
     </div>
   </div>
 
-  <!-- Vue 2.7 CDN -->
+  <!-- Loads Vue 2.7 and the application's JavaScript -->
   <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
   <script src="app.js"></script>
 
