@@ -100,7 +100,7 @@ new Vue({
                 id: lesson._id,
                 icon: lesson.icon,
                 subject: lesson.topic,
-                image: "https://after-school-backend-aqfd.onrender.com/images/" + lesson.image,
+                image: "https://M01012475-after-school-backend.onrender.com/images/" + lesson.image,
                 location: lesson.location,
                 price: lesson.price,
                 spaces: lesson.space,
@@ -112,7 +112,7 @@ new Vue({
 
         // Retrieve all lessons from the deployed backend
         fetchLessons() {
-            return fetch("https://after-school-backend-aqfd.onrender.com/lessons")
+            return fetch("https://M01012475-after-school-backend.onrender.com/lessons")
                 .then(response => {
                     if (!response.ok) {
                         throw new Error("Could not load lessons");
@@ -139,7 +139,7 @@ new Vue({
                 return;
             }
 
-            fetch("https://after-school-backend-aqfd.onrender.com/search?query=" + encodeURIComponent(term))
+            fetch("https://M01012475-after-school-backend.onrender.com/search?query=" + encodeURIComponent(term))
                 .then(response => {
                     if (!response.ok) {
                         throw new Error("Could not search lessons");
@@ -160,7 +160,7 @@ new Vue({
 
         // Retrieve the available teacher names from the backend
         fetchTeachers() {
-            fetch("https://after-school-backend-aqfd.onrender.com/teachers")
+            fetch("https://M01012475-after-school-backend.onrender.com/teachers")
                 .then(response => {
                     if (!response.ok) {
                         throw new Error("Could not load teachers");
@@ -186,7 +186,7 @@ new Vue({
             const teacher = this.selectedTeacher.split("|");
 
             fetch(
-                "https://after-school-backend-aqfd.onrender.com/teachers/" +
+                "https://M01012475-after-school-backend.onrender.com/teachers/" +
                 encodeURIComponent(teacher[0]) + "/" +
                 encodeURIComponent(teacher[1])
             )
@@ -256,7 +256,7 @@ new Vue({
             try {
                 // Save the order in MongoDB
                 const response = await fetch(
-                    "https://after-school-backend-aqfd.onrender.com/orders",
+                    "https://M01012475-after-school-backend.onrender.com/orders",
                     {
                         method: "POST",
                         headers: {
@@ -282,7 +282,7 @@ new Vue({
                     );
 
                     return fetch(
-                        "https://after-school-backend-aqfd.onrender.com/lessons/" + id,
+                        "https://M01012475-after-school-backend.onrender.com/lessons/" + id,
                         {
                             method: "PUT",
                             headers: {
